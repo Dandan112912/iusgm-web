@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extranjería y Nacionalidad en Marbella | Ius Global Mobility</title>
+  <meta name="description" content="Ius Global Mobility. Asesoramiento en extranjería, nacionalidad española e inmigración para particulares y profesionales. Marbella, Málaga.">
+  <meta name="keywords" content="asesor extranjería, nacionalidad española, inmigración, residencia España, Marbella">
+  <meta property="og:title" content="Extranjería y Nacionalidad | Ius Global Mobility">
+  <meta property="og:description" content="Asesoramiento en extranjería e inmigración para particulares y profesionales.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="logo-negro.png">
+  <style>
+    :root {
+      --verde: #1d4d3a;
+      --verde-oscuro: #0f2e23;
+      --verde-claro: #e6efe9;
+      --azul: #14213d;
+      --texto: #1d2326;
+      --gris: #5b6470;
+      --fondo: #ffffff;
+      --suave: #f5f8f6;
+      --borde: #dbe5df;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--texto);
+      background: var(--fondo);
+      line-height: 1.65;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--verde-oscuro); }
+    button { font-family: inherit; }
+    .contenedor { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== Cabecera y menú ===== */
+    header {
+      background: var(--verde-oscuro);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.14);
+    }
+    .barra { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 20px; }
+    .barra .logo { height: 44px; width: auto; }
+    .menu { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .menu > li { position: relative; }
+    .menu > li > a,
+    .menu > li > button {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #fff; text-decoration: none; background: none; border: 0; cursor: pointer;
+      font-size: 0.93rem; padding: 10px 12px; border-radius: 6px; opacity: 0.94;
+    }
+    .menu > li > a:hover, .menu > li > button:hover { opacity: 1; background: rgba(255,255,255,0.1); }
+    .menu .destacado {
+      background: #fff !important; color: var(--verde-oscuro) !important; font-weight: 600; margin-left: 8px;
+    }
+    .flecha { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s; }
+
+    .desplegable {
+      position: absolute; top: 100%; left: 0; min-width: 300px;
+      background: #fff; border-radius: 10px; padding: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      transition: opacity 0.18s, transform 0.18s, visibility 0.18s;
+    }
+    .desplegable a {
+      display: block; color: var(--texto); text-decoration: none; padding: 11px 14px; border-radius: 6px; font-size: 0.95rem;
+    }
+    .desplegable a:hover { background: var(--verde-claro); color: var(--verde-oscuro); }
+    .desplegable small { display: block; color: var(--gris); font-size: 0.82rem; }
+    .menu > li:hover > .desplegable,
+    .menu > li:focus-within > .desplegable,
+    .menu > li.abierto > .desplegable { opacity: 1; visibility: visible; transform: translateY(0); }
+    .menu > li:hover .flecha,
+    .menu > li.abierto .flecha { transform: rotate(-135deg); }
+
+    .hamburguesa { display: none; background: none; border: 0; cursor: pointer; color: #fff; padding: 8px; }
+    .hamburguesa span { display: block; width: 24px; height: 2px; background: #fff; margin: 5px 0; }
+
+    /* ===== Portada ===== */
+    .portada {
+      position: relative; overflow: hidden; color: #fff;
+      padding: 120px 0 110px;
+      background: linear-gradient(120deg, rgba(15,46,35,0.95) 0%, rgba(15,46,35,0.78) 55%, rgba(15,46,35,0.6) 100%), url('img/madrid.jpg') center/cover no-repeat;
+    }
+    .portada .contenedor { position: relative; z-index: 1; }
+    .fondo-animado { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.5; }
+    .ruta { fill: none; stroke: #bfe7d2; stroke-width: 1.4; stroke-dasharray: 6 10; animation: fluir 8s linear infinite; }
+    .ruta-suave { stroke-opacity: 0.45; }
+    .destino { fill: #bfe7d2; transform-box: fill-box; transform-origin: center; animation: latido 3s ease-in-out infinite; }
+    .destino.b { animation-delay: 1s; }
+    .destino.c { animation-delay: 2s; }
+    .viajero { fill: #ffffff; }
+    @keyframes fluir { to { stroke-dashoffset: -160; } }
+    @keyframes latido { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.8); opacity: 0.25; } }
+
+    .etiqueta { display: inline-block; color: #bfe7d2; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+    .portada h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.12; margin: 0 0 20px; font-weight: 700; max-width: 800px; }
+    .portada .intro { max-width: 640px; font-size: 1.1rem; opacity: 0.94; margin: 0 0 36px; }
+    .botones { display: flex; gap: 14px; flex-wrap: wrap; }
+    .boton {
+      display: inline-block; background: #fff; color: var(--verde-oscuro);
+      padding: 15px 28px; border-radius: 8px; font-weight: 600; text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .boton:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+    .boton-verde { background: var(--verde); color: #fff; border: 0; cursor: pointer; font: inherit; font-weight: 600; padding: 15px 28px; border-radius: 8px; text-decoration: none; display: inline-block; }
+    .boton-verde:hover { background: var(--verde-oscuro); }
+    .boton-linea {
+      display: inline-block; border: 1.5px solid rgba(255,255,255,0.7); color: #fff;
+      padding: 15px 28px; border-radius: 8px; font-weight: 600; text-decoration: none;
+    }
+    .boton-linea:hover { background: rgba(255,255,255,0.1); }
+
+    /* ===== Franja de pilares ===== */
+    .pilares { background: var(--verde-oscuro); color: #fff; border-top: 1px solid rgba(255,255,255,0.12); border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .pilares .contenedor { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .pilar { padding: 34px 32px; border-left: 1px solid rgba(255,255,255,0.14); }
+    .pilar:first-child { border-left: 0; }
+    .pilar-num { display: block; font-size: 0.78rem; letter-spacing: 0.18em; color: #bfe7d2; font-weight: 600; margin-bottom: 10px; }
+    .pilar-titulo { display: block; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 6px; }
+    .pilar-texto { display: block; font-size: 0.93rem; opacity: 0.82; line-height: 1.55; }
+    
+
+    /* ===== Secciones ===== */
+    section { padding: 96px 0; }
+    section.suave { background: var(--suave); }
+    h2 { color: var(--azul); font-size: clamp(1.75rem, 3vw, 2.4rem); margin: 0 0 14px; line-height: 1.2; }
+    h3 { color: var(--azul); font-size: 1.2rem; margin: 0 0 10px; }
+    .subtitulo { color: var(--gris); max-width: 720px; margin: 0 0 42px; font-size: 1.05rem; }
+    .encabezado { text-align: center; }
+    .encabezado .subtitulo { margin-left: auto; margin-right: auto; }
+    .etiqueta-oscura { color: var(--verde); }
+
+    .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+    .tarjeta {
+      background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 30px 26px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      scroll-margin-top: 110px;
+    }
+    .tarjeta:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,46,35,0.12); border-color: var(--verde); }
+    .tarjeta .icono {
+      width: 50px; height: 50px; border-radius: 12px; background: var(--verde-claro);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .tarjeta .icono svg { width: 26px; height: 26px; stroke: var(--verde-oscuro); fill: none; stroke-width: 1.8; }
+    .tarjeta p { margin: 0 0 14px; color: var(--gris); font-size: 0.96rem; }
+    .tarjeta ul { padding-left: 18px; margin: 0; color: var(--gris); font-size: 0.95rem; }
+    .tarjeta li { margin-bottom: 6px; }
+    .enlace-tarjeta { color: var(--verde); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+    .enlace-tarjeta:hover { text-decoration: underline; }
+
+    /* Banda con foto */
+    .banda { position: relative; background-size: cover; background-position: center; color: #fff; padding: 120px 0; text-align: center; }
+    .banda::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(15,46,35,0.8), rgba(15,46,35,0.9)); }
+    .banda .contenedor { position: relative; z-index: 1; }
+    .banda h2 { color: #fff; }
+    .banda p { max-width: 640px; margin: 0 auto 30px; font-size: 1.1rem; opacity: 0.94; }
+
+    /* Formulario */
+    .dos-columnas { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: start; }
+    .panel-info { background: var(--verde-claro); border-radius: 14px; padding: 36px; }
+    .panel-info h3 { color: var(--verde-oscuro); }
+    .panel-info ul { list-style: none; padding: 0; margin: 18px 0 0; }
+    .panel-info li { padding-left: 30px; position: relative; margin-bottom: 14px; color: var(--texto); }
+    .panel-info li::before {
+      content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--verde); box-shadow: inset 0 0 0 4px var(--verde-claro);
+    }
+    form { background: #fff; border: 1px solid var(--borde); border-radius: 14px; padding: 36px; box-shadow: 0 10px 30px rgba(15,46,35,0.08); }
+    form .doble { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    form label { display: block; margin-bottom: 16px; font-weight: 600; font-size: 0.93rem; color: var(--azul); }
+    form input, form textarea, form select {
+      width: 100%; margin-top: 6px; padding: 12px 14px; border: 1px solid #c6d3cc; border-radius: 8px; font: inherit; font-weight: 400; background: #fff; color: var(--texto);
+    }
+    form input:focus, form textarea:focus, form select:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 3px rgba(29,77,58,0.18); }
+    form textarea { min-height: 120px; resize: vertical; }
+    form .consentimiento { font-weight: 400; font-size: 0.86rem; color: var(--gris); display: flex; gap: 10px; align-items: flex-start; }
+    form .consentimiento input { width: auto; margin-top: 4px; }
+    form button { width: 100%; margin-top: 6px; }
+    .oculto { display: none; }
+
+    /* Reserva */
+    .reserva {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+      background: #fff; border: 1px solid var(--borde); border-radius: 16px; padding: 44px;
+    }
+    .reserva ul { padding-left: 18px; color: var(--gris); }
+    .reserva li { margin-bottom: 8px; }
+    .caja-reserva { background: var(--verde-oscuro); color: #fff; border-radius: 14px; padding: 36px; text-align: center; }
+    .caja-reserva p { opacity: 0.9; margin: 0 0 22px; }
+    .caja-reserva .boton-verde { background: #fff; color: var(--verde-oscuro); }
+    .caja-reserva .boton-verde:hover { background: var(--verde-claro); }
+    .nota { font-size: 0.86rem; opacity: 0.8; margin-top: 16px !important; margin-bottom: 0 !important; }
+
+    /* Sobre nosotros */
+    .filosofia { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+    .filosofia span { background: var(--verde-claro); color: var(--verde-oscuro); padding: 8px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; }
+    .video-marco { max-width: 960px; margin: 56px auto 0; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(15,46,35,0.18); background: var(--azul); }
+    .video-marco video { width: 100%; display: block; }
+    .bloque-texto p { color: var(--gris); }
+
+    /* Pie */
+    footer { background: #0a1f18; color: #cfe3d9; padding: 60px 0 28px; font-size: 0.93rem; }
+    footer .contenedor { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 36px; }
+    footer img { height: 40px; width: auto; margin-bottom: 14px; }
+    footer a { color: #cfe3d9; text-decoration: none; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+    footer h4 { color: #fff; margin: 0 0 12px; font-size: 0.95rem; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer li { margin-bottom: 8px; }
+    footer .legal { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 22px; margin-top: 8px; font-size: 0.85rem; }
+    footer .legal a { margin-right: 18px; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1000px) {
+      .hamburguesa { display: block; }
+      .menu {
+        position: absolute; top: 100%; left: 0; right: 0; background: var(--verde-oscuro);
+        flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 20px;
+        display: none; box-shadow: 0 14px 30px rgba(0,0,0,0.2);
+      }
+      .menu.abierto { display: flex; }
+      .menu > li > a, .menu > li > button { width: 100%; justify-content: space-between; padding: 14px 6px; border-bottom: 1px solid rgba(255,255,255,0.1); border-radius: 0; }
+      .menu .destacado { margin: 14px 0 0; text-align: center; justify-content: center; }
+      .desplegable { position: static; box-shadow: none; opacity: 1; visibility: visible; transform: none; display: none; background: rgba(255,255,255,0.06); padding: 6px; }
+      .desplegable a { color: #fff; }
+      .desplegable a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+      .desplegable small { color: #cfe3d9; }
+      .menu > li.abierto > .desplegable { display: block; }
+      .menu > li:hover > .desplegable { display: none; }
+      .menu > li.abierto:hover > .desplegable { display: block; }
+    }
+    @media (max-width: 900px) {
+      .dos-columnas, .reserva, footer .contenedor { grid-template-columns: 1fr; gap: 36px; }
+      .pilares .contenedor { grid-template-columns: 1fr; }
+      .pilar { border-left: 0; border-top: 1px solid rgba(255,255,255,0.14); }
+      .pilar:first-child { border-top: 0; }
+      form .doble { grid-template-columns: 1fr; }
+      .reserva { padding: 28px; }
+    }
+    @media (max-width: 800px) {
+      .portada { padding: 80px 0; }
+      section { padding: 64px 0; }
+      .banda { padding: 80px 0; }
+      .contenedor { padding: 0 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ruta, .destino { animation: none !important; }
+      .tarjeta { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor barra">
+    <a href="#inicio"><img class="logo" src="logo-blanco.png" alt="Ius Global Mobility"></a>
+
+    <button class="hamburguesa" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="menu" id="menu-principal">
+      <li><a class="destacado" href="#presupuesto">Solicitar presupuesto</a></li>
+      <li><a href="#videollamada">Consultas videoconferencias</a></li>
+      <li><a href="#cita-presencial">Cita presencial</a></li>
+      <li>
+        <button aria-expanded="false">Servicios <span class="flecha"></span></button>
+        <div class="desplegable">
+          <a href="#derecho-extranjeria">Derecho de Extranjería <small>Análisis de tu caso y tramitación</small></a>
+          <a href="#nacionalidad">Nacionalidad española <small>Estudio, presentación y seguimiento</small></a>
+        </div>
+      </li>
+      <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <div class="portada" id="inicio">
+    <svg class="fondo-animado" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="puntos" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.4" fill="#bfe7d2" opacity="0.35"/>
+        </pattern>
+      </defs>
+      <rect width="1000" height="500" fill="url(#puntos)"/>
+      <path id="r1" class="ruta" d="M120 360 Q 380 40 640 210 T 960 150"/>
+      <path id="r2" class="ruta ruta-suave" d="M80 180 Q 300 420 520 300 T 900 380"/>
+      <path id="r3" class="ruta ruta-suave" d="M260 480 Q 480 120 720 300"/>
+      <circle class="viajero" r="4"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+      <circle class="viajero" r="3"><animateMotion dur="12s" repeatCount="indefinite"><mpath href="#r2"/></animateMotion></circle>
+      <circle class="viajero" r="3"><animateMotion dur="10s" begin="-4s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+      <circle class="destino" cx="120" cy="360" r="5"/>
+      <circle class="destino b" cx="640" cy="210" r="5"/>
+      <circle class="destino c" cx="960" cy="150" r="5"/>
+      <circle class="destino b" cx="520" cy="300" r="4"/>
+      <circle class="destino c" cx="720" cy="300" r="4"/>
+    </svg>
+    <div class="contenedor">
+      <h1>Extranjería y nacionalidad española</h1>
+      <p class="intro">Ius Global Mobility nace con la intención de cambiar de una forma comprometida la forma en la que se ejerce el derecho de extranjería en España y cubrir las verdaderas necesidades de los clientes.</p>
+      <div class="botones">
+        <a class="boton" href="#presupuesto">Solicitar presupuesto</a>
+        <a class="boton-linea" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="pilares">
+    <div class="contenedor">
+      <div class="pilar">
+        <span class="pilar-num">01</span>
+        <span class="pilar-titulo">Análisis de su caso</span>
+        <span class="pilar-texto">Estudiamos la situación antes de proponer cualquier actuación.</span>
+      </div>
+      <div class="pilar">
+        <span class="pilar-num">02</span>
+        <span class="pilar-titulo">Gestión integral</span>
+        <span class="pilar-texto">Preparamos y presentamos la documentación ante la administración.</span>
+      </div>
+      <div class="pilar">
+        <span class="pilar-num">03</span>
+        <span class="pilar-titulo">Seguimiento continuo</span>
+        <span class="pilar-texto">Un asesor de referencia le acompaña durante todo el procedimiento.</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <div class="contenedor">
+      <div class="encabezado">
+        <span class="etiqueta etiqueta-oscura">Servicios</span>
+        <h2>Cómo podemos ayudarte</h2>
+        <p class="subtitulo">Atendemos a particulares y a profesionales que necesitan orientación para resolver situaciones complejas en materia de extranjería.</p>
+      </div>
+      <div class="rejilla">
+        <article class="tarjeta" id="derecho-extranjeria">
+          <div class="icono"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <h3>Derecho de Extranjería</h3>
+          <p>Estudiamos tu caso y te indicamos la vía más adecuada. Después preparamos y presentamos la documentación ante la administración.</p>
+          <a class="enlace-tarjeta" href="#presupuesto">Pedir presupuesto →</a>
+        </article>
+        <article class="tarjeta" id="nacionalidad">
+          <div class="icono"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div>
+          <h3>Nacionalidad española</h3>
+          <ul>
+            <li>Análisis documental y estudio del caso.</li>
+            <li>Presentación telemática en toda España.</li>
+            <li>Recursos y contestación a requerimientos.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda" style="background-image: url('img/torre-atardecer.jpg');">
+    <div class="contenedor">
+      <h2>Te acompañamos en cada paso</h2>
+      <p>Desde el primer análisis de tu caso hasta la resolución, con un asesor de referencia durante todo el procedimiento.</p>
+      <a class="boton" href="#presupuesto">Solicitar presupuesto</a>
+    </div>
+  </section>
+
+  <section id="presupuesto">
+    <div class="contenedor dos-columnas">
+      <div class="panel-info">
+        <span class="etiqueta etiqueta-oscura">Presupuesto</span>
+        <h2>Cuéntanos tu caso</h2>
+        <p class="subtitulo" style="margin-bottom: 0;">Rellena el formulario con la mayor claridad posible. Revisamos tu consulta y te respondemos con los siguientes pasos y un presupuesto cerrado.</p>
+        <ul>
+          <li>Respuesta personalizada por parte de tu asesor.</li>
+          <li>Sin compromiso al enviar la solicitud.</li>
+          <li>Tus datos solo se usan para responder a tu consulta.</li>
+        </ul>
+      </div>
+
+      <form action="https://formspree.io/f/xqpbpdlq" method="POST">
+        <input type="hidden" name="_subject" value="Nueva solicitud de presupuesto - Ius Global Mobility">
+        <p class="oculto"><label>No rellenar: <input name="_gotcha"></label></p>
+
+        <div class="doble">
+          <label>Nombre y apellidos
+            <input type="text" name="nombre" required>
+          </label>
+          <label>Correo electrónico
+            <input type="email" name="email" required>
+          </label>
+          <label>Teléfono
+            <input type="tel" name="telefono" required>
+          </label>
+          <label>Nacionalidad
+            <input type="text" name="nacionalidad">
+          </label>
+        </div>
+
+        <label>Situación en España
+          <select name="situacion" required>
+            <option value="">Elige una opción</option>
+            <option>No vivo en España</option>
+            <option>Vivo en España sin residencia</option>
+            <option>Tengo residencia temporal</option>
+            <option>Tengo residencia de larga duración</option>
+            <option>Tengo residencia comunitaria</option>
+            <option>Soy estudiante</option>
+            <option>Reagrupación familiar</option>
+            <option>Soy español o ciudadano de la UE</option>
+          </select>
+        </label>
+
+        <label>¿Qué necesitas?
+          <select name="necesidad" required>
+            <option value="">Elige una opción</option>
+            <option>Asesoramiento para mi caso</option>
+            <option>Tramitar residencia en España</option>
+            <option>Tramitar nacionalidad española</option>
+            <option>Otro motivo</option>
+          </select>
+        </label>
+
+        <label>Explica brevemente tu caso
+          <textarea name="mensaje" required></textarea>
+        </label>
+
+        <label class="consentimiento">
+          <input type="checkbox" name="privacidad" required>
+          <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>. Acepto que mis datos se usen para responder a mi solicitud.</span>
+        </label>
+
+        <button class="boton-verde" type="submit">Enviar solicitud</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="videollamada" class="suave">
+    <div class="contenedor">
+      <div class="encabezado">
+        <span class="etiqueta etiqueta-oscura">Consultas videoconferencias</span>
+        <h2>Reúnete con tu asesor desde donde estés</h2>
+        <p class="subtitulo">Elige día y hora en el calendario. Recibirás la confirmación por correo, con el enlace de la videollamada.</p>
+      </div>
+      <div class="reserva">
+        <div>
+          <h3>Qué incluye</h3>
+          <ul>
+            <li>Análisis de tu situación con un asesor.</li>
+            <li>Respuesta a tus dudas sobre el procedimiento.</li>
+            <li>Indicación de los siguientes pasos.</li>
+          </ul>
+        </div>
+        <div class="caja-reserva">
+          <p>Elige el día y la hora que mejor te vengan.</p>
+          <a class="boton-verde" href="#" data-reserva="videollamada">Reservar videollamada</a>
+          <p class="nota">Recibirás la confirmación por correo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cita-presencial">
+    <div class="contenedor">
+      <div class="encabezado">
+        <span class="etiqueta etiqueta-oscura">Cita presencial</span>
+        <h2>Visítanos en Marbella</h2>
+        <p class="subtitulo">Si prefieres reunirte en persona, reserva una cita en nuestra oficina y paga en el mismo paso.</p>
+      </div>
+      <div class="reserva">
+        <div>
+          <h3>Dónde estamos</h3>
+          <p style="color: var(--gris); margin: 0 0 12px;">Edificio Vidared, planta 1, oficina 2<br>29603 Marbella (Málaga)</p>
+          <ul>
+            <li>Revisión documental de tu caso.</li>
+            <li>Explicación del procedimiento y de los plazos.</li>
+          </ul>
+        </div>
+        <div class="caja-reserva">
+          <p>Elige el día y la hora que mejor te vengan. Indica en las notas que es presencial.</p>
+          <a class="boton-verde" href="#" data-reserva="presencial">Reservar cita presencial</a>
+          <p class="nota">Recibirás la confirmación por correo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-nosotros" class="suave">
+    <div class="contenedor dos-columnas">
+      <div class="bloque-texto">
+        <span class="etiqueta etiqueta-oscura">Sobre nosotros</span>
+        <h2>Ius Global Mobility</h2>
+        <p>Asesoría jurídica online en materia de derecho de extranjería e inmigración para profesionales y particulares.</p>
+        <p>Ius Global Mobility surge ante los nuevos desafíos que plantea la inmigración en nuestro país. La profunda especialización que exige este ámbito hace que cada vez más profesionales necesiten apoyo externo, por lo que ofrecemos asesoramiento a otros profesionales y, de forma directa, a particulares, siempre con la máxima confidencialidad.</p>
+        <p>Con una administración cada vez más telemática, presentamos de forma electrónica solicitudes de extranjería y de nacionalidad española por residencia en todo el territorio nacional, evitando desplazamientos innecesarios.</p>
+        <div class="filosofia">
+          <span>Mejora continua</span>
+          <span>Esfuerzo</span>
+          <span>Profundidad de análisis</span>
+          <span>Calidad en el servicio</span>
+          <span>Creatividad</span>
+          <span>Soluciones reales</span>
+        </div>
+        <p style="margin-top: 26px;">Trabajamos en colaboración con <strong>Redex Extranjería</strong>, una red de profesionales expertos en la materia, para aportar nuevas soluciones a cada caso.</p>
+      </div>
+      <div>
+        <img src="img/marbella-puente.jpg" alt="Pasarela en Marbella" style="width: 100%; height: 100%; min-height: 360px; object-fit: cover; border-radius: 14px; box-shadow: 0 14px 36px rgba(15,46,35,0.16);">
+      </div>
+    </div>
+    <div class="contenedor">
+      <div class="video-marco">
+        <video controls playsinline preload="none" poster="video/promo-igm-poster.jpg">
+          <source src="video/promo-igm.mp4" type="video/mp4">
+          Tu navegador no puede reproducir este vídeo.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="contenedor dos-columnas">
+      <div>
+        <span class="etiqueta etiqueta-oscura">Contacto</span>
+        <h2>Hablemos</h2>
+        <p class="subtitulo" style="margin-bottom: 24px;">Si lo prefieres, escríbenos o llámanos directamente.</p>
+        <p style="margin: 0 0 14px;"><strong>Correo:</strong><br><a href="mailto:daniel@iusgm.com">daniel@iusgm.com</a></p>
+        <p style="margin: 0 0 14px;"><strong>Teléfono y WhatsApp:</strong><br><a href="https://wa.me/34657539053">+34 657 53 90 53</a></p>
+        <p style="margin: 0;"><strong>Dirección:</strong><br>Edificio Vidared, planta 1, oficina 2<br>29603 Marbella (Málaga)</p>
+      </div>
+      <div class="panel-info" style="background: var(--suave);">
+        <h3>¿Tienes una pregunta rápida?</h3>
+        <p style="color: var(--gris);">Escríbenos por WhatsApp y te respondemos lo antes posible. Para casos completos, usa el formulario de presupuesto.</p>
+        <a class="boton-verde" href="https://wa.me/34657539053">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="contenedor">
+    <div>
+      <img src="logo-blanco.png" alt="Ius Global Mobility">
+      <p style="margin: 0;">Asesoría en extranjería, nacionalidad española e inmigración.</p>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#derecho-extranjeria">Derecho de Extranjería</a></li>
+        <li><a href="#nacionalidad">Nacionalidad española</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Web</h4>
+      <ul>
+        <li><a href="#presupuesto">Solicitar presupuesto</a></li>
+        <li><a href="#videollamada">Consultas videoconferencias</a></li>
+        <li><a href="#cita-presencial">Cita presencial</a></li>
+        <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      © Ius Global Mobility. IGM ·
+      <a href="privacidad.html">Política de privacidad</a>
+      <a href="privacidad.html#cookies">Política de cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ===== CONFIGURACIÓN: pega aquí tus enlaces de reserva ===== */
+  /* Mientras no haya calendario, los botones abren WhatsApp con un mensaje preparado.
+     Cuando tengas el enlace del calendario de pago, sustituye la URL correspondiente. */
+  const ENLACES_RESERVA = {
+    videollamada: "https://calendar.app.google/1TDuEkCaZXvgdqdLA",
+    presencial: "https://calendar.app.google/1TDuEkCaZXvgdqdLA"
+  };
+
+  document.querySelectorAll('[data-reserva]').forEach(function (boton) {
+    const destino = ENLACES_RESERVA[boton.dataset.reserva];
+    if (destino && destino !== "#") {
+      boton.href = destino;
+      boton.target = "_blank";
+      boton.rel = "noopener";
+    }
+  });
+
+  /* ===== Menú: móvil y desplegables ===== */
+  const hamburguesa = document.querySelector('.hamburguesa');
+  const menu = document.getElementById('menu-principal');
+  hamburguesa.addEventListener('click', function () {
+    const abierto = menu.classList.toggle('abierto');
+    hamburguesa.setAttribute('aria-expanded', abierto);
+  });
+
+  document.querySelectorAll('.menu > li > button').forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      const li = boton.parentElement;
+      const abierto = li.classList.toggle('abierto');
+      boton.setAttribute('aria-expanded', abierto);
+    });
+  });
+
+  /* Cierra el menú móvil al pulsar un enlace */
+  document.querySelectorAll('.menu a').forEach(function (enlace) {
+    enlace.addEventListener('click', function () {
+      menu.classList.remove('abierto');
+      hamburguesa.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
